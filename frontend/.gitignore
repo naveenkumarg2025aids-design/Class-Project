@@ -1,3 +1,4 @@
+
 # Logs
 logs
 *.log
@@ -7,10 +8,19 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
-node_modules
-dist
-dist-ssr
+# Dependencies (Frontend and Backend)
+node_modules/
+**/node_modules/
+
+# Build files
+dist/
+dist-ssr/
+build/
+
+# Local environment files
 *.local
+.env
+.env.*
 
 # Editor directories and files
 .vscode/*
