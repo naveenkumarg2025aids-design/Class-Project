@@ -1,5 +1,8 @@
 import { useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
+import API from '../component/api'
+
+
 
 function Login() {
 
@@ -9,7 +12,7 @@ function Login() {
     const navigate = useNavigate()
     const location = useLocation()
     const[logindata,setlogindata] = useState({
-        username:"",
+        email :"",
         password:""
     })
     const registerdata = location.state
@@ -22,23 +25,19 @@ function Login() {
         })
     }
 
-    const handlesubmit = (event) => {
-        event.preventDefault()
-        console.log("Register data",registerdata)
-        if(logindata.username===registerdata.name && logindata.password===registerdata.password){
-            console.log("Success")
-            navigate("/dashboard",
-            {
-                state : logindata
-            })
-        }
-        else{
-
-            console.log("Invalid credencials")
-
-        }
-        
+    const handlesubmit = async (event) => {
+    event.preventDefault();
+    try{
+      const response = await API.post("/api/users/login", logindata)
+      if(response.data.success === true){
+        alert("login success");
+        console.log("It's Successfully logined")
+        navigate("/dashboard", {state: response.data.user})
+      }
+    } catch(error){
+      console.log(error.response.data);
     }
+  };
 
     return (
         <div>
@@ -46,7 +45,7 @@ function Login() {
 
             <form onSubmit={handlesubmit}>
                 <label></label>
-                <input type="text" placeholder="Enter your username." name="username" onChange={handleChange}/>
+                <input type="email" placeholder="Enter your email" name="email" onChange={handleChange}/>
                 <br /><br />
                 <input type="password" placeholder="Enter your  password" name="password" onChange={handleChange} />
                 <br /><br />
