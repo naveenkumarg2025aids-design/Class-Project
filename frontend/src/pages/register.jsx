@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from "react-router-dom";
 import z from "zod";
 import { registerschema } from "../component/registerschema";
 import { zodResolver } from "@hookform/resolvers/zod";
+import API from "../component/api";
 
 function Register() {
     const navigate=useNavigate();
@@ -10,10 +11,21 @@ function Register() {
     const {register, handleSubmit, formState:{errors}}=useForm({
         resolver: zodResolver(registerschema)
     })
-    function onSubmit1(data){
+   const onSubmit1 = async(data)=>{
         console.log(data)
-        alert("register success")
-        navigate("/",{state : data})
+        try
+        {
+            const response = await API.post("/api/users/register",data)
+            if(response.data.success===true)
+            {
+                alert("registration sucesssssssssssssss");
+                navigate("/")
+            }
+        }
+        catch(error)
+        {
+            console.log(error)            
+        }
     }
     function Location(data)
     {
@@ -21,10 +33,10 @@ function Register() {
     }
     return (
         <>
-        <div className="min-h-screen w-full bg-gradient-to-br from-red-500 via-white-400 to-black flex justify-center items-center p-4">
+        <div className="min-h-screen w-full bg-gradient-to-br from-black via-red-500 to-black flex justify-center items-center p-4">
         <form onSubmit={handleSubmit(onSubmit1)} className="w-full max-w-sm bg-white p-6 sm:p-8 rounded-3xl shadow-2xl space-y-5">
             <div>
-                <h1 className="text-center text-xl font-bold">Registration From </h1>
+                <h1 className="text-center text-xl font-bold">Registration Form </h1>
             </div>
             <label>Name : </label>
             <input placeholder="Enter your name" type="text" {...register("name")} />
@@ -42,7 +54,7 @@ function Register() {
             <input placeholder="Enter your age"  type="number" {...register("age")} />
             <p>{errors.age?.message}</p>
 
-            <button type="submit" className="w-full bg-red-300 p-2 font-bold rounded-3xl shadow-2xl space-y-5" >Submit</button>
+            <button type="submit" className="w-full bg-black text-white p-2 font-bold rounded-3xl shadow-2xl space-y-5" >Submit</button>
         </form>
         </div>
         </>
