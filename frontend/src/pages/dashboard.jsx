@@ -4,15 +4,19 @@ import API from "../component/api";
 
 function Dashboard() {
     const location = useLocation();
-    const [userdata,setUserdata] = useState("");
+    const [userdata,setUserdata] = useState(null);
+
     //function displaydata(){
       //  setUserdata(location.state);
         //console.log(userdata)
 
     //}
+
+  
     useEffect(() =>{
         setUserdata(location.state);
     },[])
+
 
     const checkendpoint = async ()=>{
         const response = await API.get("/api/get");
@@ -21,8 +25,8 @@ function Dashboard() {
     return (
         <>
        <button onClick={checkendpoint}>Button</button>
-        <div>{userdata.username}</div>
-        <div>{userdata.password}</div>
+        <div>{userdata.name}</div>
+        <div>{userdata.email}</div>
         </>
       );
 }

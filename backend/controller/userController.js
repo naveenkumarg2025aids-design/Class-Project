@@ -1,5 +1,5 @@
 const User = require("../models/user")
-
+const bcrypt = require("bcrypt")
 const registerUser = async(req, res) =>{
     try{
         const { name, email, password, age} = req.body
@@ -20,13 +20,13 @@ const registerUser = async(req, res) =>{
                 data: email
             })
         }
-           
+            const hashedPassword = await bcrypt.hash(password, 10)
 
 
         const data = new User({
             name,
             email,
-            password,
+            password : hashedPassword,
             age
         })
 
@@ -65,20 +65,29 @@ const registerUser = async(req, res) =>{
 const loginUser = async(req,res) => {
     try{
         const {email, password} = req.body;
+  const user = await User.findOne({email})
+        const passwordMatches = await bcrypt.compare(password, user.password)
+        if (!passwordMatches) {
+            return res.status(401).json({
+                success: false,
+                message: "Invalid password"
+            })
+        }
 
-    const user = await User.findOne({email})
+
+  
     if(!user){
         return res.status(400).json({
             success: false,
             message: "no user id found"
         })
     }
-    if(user.password !== password){
+    {/*if(user.password !== password){
         return res.status(400).json({
             success: false,
             message: "password is wrong"
         })
-    }
+    }*/}
 
     res.status(200).json({
         success: true,
@@ -99,5 +108,26 @@ const loginUser = async(req,res) => {
     }
 }
 
+const getusers = async(req,res) => {
+    try{
+        const users = await User.find().select("-password")
+        res.status(200).json({
+            success : true,
+            message : "data fetched",
+            data : users
+        })
 
-module.exports = {registerUser, loginUser}
+    }
+    catch(error)
+    {
+        res.status(500).json(
+            {
+                success : false,
+                message : error.message
+            }
+        )
+    }
+}
+
+
+module.exports = {registerUser, loginUser,getusers}
