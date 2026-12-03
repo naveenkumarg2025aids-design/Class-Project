@@ -5,9 +5,8 @@ const authmiddleware = async (req ,res , next) =>
 {
    try{
      const authheader = req.headers.authorization;
-    if(!authheader || !authheader.startsWith("Bearer")){
-
-        return res.status(400).json({
+    if(!authheader || !/^Bearer\s+/i.test(authheader)){
+        return res.status(401).json({
             success : false,
             message : "access denied,Tokenrequired"
         })
@@ -20,7 +19,7 @@ const authmiddleware = async (req ,res , next) =>
         process.env.JWT_SECRET
     )
 
-    const user = await User.findById(decoded.id).select("_id")
+    const user = await User.findById(decoded.id).select("_id role")
 
     if(!user){
         return res.status(400).json({
@@ -31,7 +30,7 @@ const authmiddleware = async (req ,res , next) =>
 
     req.user = {
         id : user._id,
-        role : "admin"
+        role : user.role
     }
     next();
    }

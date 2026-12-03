@@ -11,8 +11,8 @@ function AdminDashboard() {
         const getdata = async () => {
             try {
 
-                const token = localStorage.getItem("token")v
-                const response = await API.get("/api/users/getusers",{
+                const token = localStorage.getItem("token")
+                const response = await API.get("/api/users/getUsers",{
                     headers:{
                         //"bearer" + token this change to this instead `Bearer ${token}`
                         Authorization:`Bearer ${token}`

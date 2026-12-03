@@ -1,32 +1,36 @@
 import {useEffect, useState }from "react"
-import { useLocation } from "react-router-dom";
 import API from "../component/api";
 
 function Dashboard() {
-    const location = useLocation();
     const [userdata,setUserdata] = useState(null);
+    const [error, setError] = useState("")
 
-    //function displaydata(){
-      //  setUserdata(location.state);
-        //console.log(userdata)
-
-    //}
-
-  
     useEffect(() =>{
-        setUserdata(location.state);
-    },[])
+        const getUser = async () => {
+            try {
+                const token = localStorage.getItem("token")
+                const response = await API.get("/api/users/getUserById", {
+                    headers: {
+                        Authorization: `Bearer ${token}`
+                    }
+                })
+                setUserdata(response.data.data)
+            } catch (requestError) {
+                setError(requestError.response?.data?.message || "Unable to load user details")
+            }
+        }
+        getUser()
+    }, [])
 
-
-    const checkendpoint = async ()=>{
-        const response = await API.get("/api/get");
-        console.log(response.data);
-    }
     return (
         <>
-       <button onClick={checkendpoint}>Button</button>
-        <div>{userdata.name}</div>
-        <div>{userdata.email}</div>
+        {error && <div>{error}</div>}
+        {userdata && (
+            <>
+                <div>{userdata.name}</div>
+                <div>{userdata.email}</div>
+            </>
+        )}
         </>
       );
 }
