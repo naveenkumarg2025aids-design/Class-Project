@@ -36,17 +36,18 @@ const registerUser = async (req, res) => {
             }
         })
     } catch (error) {
-        if (error.code === 11000) {
-            return res.status(409).json({
-                success: false,
-                message: "Email already exists"
-            })
-        }
+        // if (error.code === 11000) {
+        //     return res.status(409).json({
+        //         success: false,
+        //         message: "Email already exists"
+        //     })
+        // }
 
-        res.status(500).json({
-            success: false,
-            message: "Registration failed"
-        })
+        // res.status(500).json({
+        //     success: false,
+        //     message: "Registration failed"
+        // })
+        next()
     }
 }
 
@@ -94,10 +95,7 @@ const loginUser = async (req, res) => {
             }
         })
     } catch (error) {
-        res.status(500).json({
-            success: false,
-            message: "Login failed"
-        })
+        next(error)
     }
 }
 
