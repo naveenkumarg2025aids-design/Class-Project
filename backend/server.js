@@ -13,7 +13,7 @@ const errormiddleware  = require("./middleware/errorhandlingmiddleware")
 
 
 const app = express()
-const allowedorigins=["http://localhost:5173"]
+const allowedorigins=["http://localhost:5173","https://class-project-pink-one.vercel.app"]
 const corsOption={
     origin: function(origin,callback){
         if(!origin){
