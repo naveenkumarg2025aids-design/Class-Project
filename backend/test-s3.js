@@ -8,7 +8,7 @@ const testConnection = async () => {
       new PutObjectCommand({
         Bucket: process.env.AWS_S3_BUCKET_NAME,
         Key: key,
-        Body: "AWS S3 connection successful"
+        Body: "AWS S3 connectio    n successful"
       })
     );
     console.log("S3 connection successful!");
