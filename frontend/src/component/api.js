@@ -1,6 +1,6 @@
 import axios from "axios"
 const API = axios.create({
-    baseURL : "http://localhost:5001"
+    baseURL : "https://class-project-yex4.vercel.app"
 })
 
 export default API
