@@ -52,7 +52,7 @@ function handlechange(e){
     <BrowserRouter>
     <Routes>
       <Route path = "/" element ={<Login/>} />
-      <Route path = "project" element ={<Projects/>}/>
+      <Route path = "/project" element ={<Projects/>}/>
       <Route path = "/task" element ={<Tasks/>}/>
       <Route path = "/settings" element ={<Settings/>}/>
       <Route path = "/calender" element ={<Calender/>}/>

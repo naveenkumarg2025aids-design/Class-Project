@@ -59,6 +59,18 @@ return (
                 >
                     View Tasks
                 </button>
+                <button
+                    onClick={() => navigate("/project")}
+                    className="ml-3 rounded-lg bg-blue-600 px-5 py-2 text-white hover:bg-blue-700"
+                >
+                    View Projects
+                </button>
+                <button
+                    onClick={() => navigate("/team")}
+                    className="ml-3 rounded-lg bg-blue-600 px-5 py-2 text-white hover:bg-blue-700"
+                >
+                    View Team
+                </button>
 
             </div>
         )}

@@ -11,6 +11,8 @@ connectDB();
 const taskRoutes = require("./routes/taskRoutes");
 const userRoutes = require("./routes/userRoutes");
 const authRoutes = require("./routes/authRoutes");
+const projectRoutes = require("./routes/projectRoutes");
+const teamRoutes = require("./routes/teamRoutes");
 const errormiddleware = require("./middleware/errorhandlingmiddleware");
 
 const app = express();
@@ -37,6 +39,8 @@ app.use(express.json());
 app.use("/api/users", userRoutes);
 app.use("/api/auth", authRoutes);
 app.use("/api/tasks", taskRoutes);
+app.use("/api/projects", projectRoutes);
+app.use("/api/team", teamRoutes);
 
 app.use(errormiddleware);
 
